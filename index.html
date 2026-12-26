@@ -320,6 +320,12 @@ function perch(){const c=$('#av'),p=$('.scr.on .perch'),r=p&&p.getBoundingClient
   c.style.cssText=`display:block;left:${r.x}px;top:${r.y}px;width:${r.width}px;height:${r.height}px`;avatar.size(r.width,r.height,Math.min(devicePixelRatio||1,1.6,Math.sqrt(1.7e6/(r.width*r.height))));avatar.draw(performance.now()/1000,still.matches);
   if(!still.matches&&cur==='home')c.animate([{transform:'translateX(70vw)'},{transform:'translateX(-2vw)',offset:.7},{transform:'none'}],{duration:620,delay:80,easing:'cubic-bezier(.1,.8,.2,1)',fill:'backwards'})}
 
+// where a browser has 3D turned off: the same avatar as a picture, breathing gently
+function stillAvatar(c){
+  const k=c.getContext('2d'),im=new Image();let w=1,h=1;im.onload=()=>perch();im.src='avatar.webp';
+  return{look(){},size(a,b,d){w=a;h=b;c.width=a*d;c.height=b*d;if(k)k.setTransform(d,0,0,d,0,0)},
+    draw(t,still){if(!k||!im.naturalWidth)return;const z=Math.min(w/im.width,h/im.height)*(im.width/im.height>w/h?1.2:1),W2=im.width*z,H2=im.height*z,b=still?0:Math.sin(t*1.7)*.004;k.clearRect(0,0,w,h);k.drawImage(im,(w-W2)/2,(h-H2)-H2*b,W2,H2*(1+b))}}}
+
 /* ============================== markup and input ============================== */
 $('#logo').innerHTML=[...'Sloan'].map((c,i)=>`<span style="--i:${i}" data-c="${c}"><em>${c}</em></span>`).join('');
 $('#list').innerHTML=MENU.map((m,i)=>`<button class="mi" style="--i:${i}" data-go="${m.id}"><b>${m.label}</b></button>`).join('');
@@ -366,7 +372,7 @@ let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{W=inne
 /* =================================== start =================================== */
 function frame(now){if(avatar&&!still.matches&&$('#av').style.display==='block')avatar.draw(now/1000);if(work(cur))play.tick(now);else if(cur==='clips')wall.tick();requestAnimationFrame(frame)}
 document.fonts.load('80px "Protest Strike"','SLOAN').catch(()=>{}).then(()=>{const h=location.hash.slice(1);go(known(h)?h:'home');requestAnimationFrame(frame)});
-addEventListener('DOMContentLoaded',()=>{sound.load();try{avatar=makeAvatar($('#av'))}catch(e){console.warn('No 3D here, so no avatar',e)}if(cur){page[scr(cur)].glance?.();perch()}
+addEventListener('DOMContentLoaded',()=>{sound.load();try{avatar=makeAvatar($('#av'))}catch(e){avatar=stillAvatar($('#av'))}if(cur){page[scr(cur)].glance?.();perch()}
   (async()=>{for(const n of['wall','judgement-cut-1','rapid-slash-1','million-slashes-1'])await clip(n).ready.catch(()=>{})})()});
 }
 </script>

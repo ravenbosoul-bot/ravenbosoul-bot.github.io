@@ -1,5 +1,7 @@
 # Sloan VFX portfolio
 
+**Live at https://ravenbosoul-bot.github.io**
+
 A portfolio site for Roblox combat VFX, built like a game menu in light blue and black. Plain HTML, CSS and JavaScript, with no build step.
 
 ## Run it
@@ -18,6 +20,7 @@ Then open http://localhost:8000.
 | --- | --- |
 | `index.html` | The whole site: layout, styles, menu, player and transitions |
 | `avatar.js` | The R6 avatar shadow and its idle animation |
+| `avatar.webp` | Picture of the avatar, shown when a browser has 3D turned off |
 | `clips/` | One video per move or cast. `wall.mp4` holds all eleven previews for the All clips page |
 | `sfx/` | Interface sounds |
 | `tools/sfx.py` | Generates the files in `sfx/` |
